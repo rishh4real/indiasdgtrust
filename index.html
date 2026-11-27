@@ -13,66 +13,64 @@
     <link rel="apple-touch-icon" href="assets/india-sdg-trust-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="assets/hero-watercolor-live-windmills.png" as="image">
+    <link rel="preload" href="assets/hero-sdg-ring-bright.webp" as="image" type="image/webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=mobile-sdg-partners-3">
+  <link rel="stylesheet" href="styles.css?v=hero-sdg-inspiration-2">
   </head>
   <body>
-    <button
-      class="immersive-menu-toggle"
-      type="button"
-      data-menu-toggle
-      aria-expanded="false"
-      aria-controls="immersive-navigation"
-      aria-label="Open navigation"
-    >
-      <span></span>
-      <span></span>
-    </button>
-
-    <div class="immersive-nav" id="immersive-navigation" data-immersive-nav aria-hidden="true">
-      <nav class="immersive-nav-inner" data-nav aria-label="Main navigation">
-        <a class="immersive-nav-brand" href="#home" aria-label="India SDG Trust home">
-          <img src="assets/india-sdg-trust-logo.png" alt="India SDG Trust">
-        </a>
-        <p class="immersive-nav-kicker">CSR Trust for SDGs in India</p>
-        <div class="immersive-nav-links">
-          <a href="#home"><span>01</span>Home</a>
-          <span class="immersive-nav-disabled" aria-disabled="true"><span>02</span>About</span>
-          <span class="immersive-nav-disabled" aria-disabled="true"><span>03</span>Our Work</span>
-          <span class="immersive-nav-disabled" aria-disabled="true"><span>04</span>Impact</span>
-          <span class="immersive-nav-disabled" aria-disabled="true"><span>05</span>Partners</span>
-          <span class="immersive-nav-disabled" aria-disabled="true"><span>06</span>Resources</span>
-          <span class="immersive-nav-disabled" aria-disabled="true"><span>07</span>Contact</span>
+    <header class="top-navbar">
+      <a class="top-navbar-brand" href="#home" aria-label="India SDG Trust home">
+        <img src="assets/india-sdg-trust-logo.png" alt="India SDG Trust">
+      </a>
+      <nav class="top-navbar-links" data-shifting-nav aria-label="Main navigation">
+        <button class="top-nav-trigger" type="button" data-nav-tab="about" aria-expanded="false" aria-controls="nav-flyout">About</button>
+        <button class="top-nav-trigger" type="button" data-nav-tab="work" aria-expanded="false" aria-controls="nav-flyout">Our Work</button>
+        <button class="top-nav-trigger" type="button" data-nav-tab="impact" aria-expanded="false" aria-controls="nav-flyout">Impact</button>
+        <a href="#partners">Partners</a>
+        <a href="#footer">Contact</a>
+        <div class="top-nav-flyout" id="nav-flyout" aria-hidden="true">
+          <span class="top-nav-nub" aria-hidden="true"></span>
+          <section class="top-nav-panel" data-nav-panel="about" aria-label="About navigation">
+            <a href="#about">About CTSI</a>
+            <a href="#about">Vision</a>
+            <a href="#about">Mission</a>
+            <a href="#about">Our Model</a>
+          </section>
+          <section class="top-nav-panel" data-nav-panel="work" aria-label="Our Work navigation">
+            <div>
+              <p>Focus areas</p>
+              <a href="#work">Environment &amp; Climate Action</a>
+              <a href="#work">Education &amp; Skills</a>
+              <a href="#work">Sustainable Livelihoods</a>
+              <a href="#work">Inclusive Development</a>
+            </div>
+            <div>
+              <p>Programmes</p>
+              <a href="#programmes">Swachh Halar</a>
+              <a href="#programmes">YuWaah</a>
+              <a href="#programmes">EcoDRR</a>
+            </div>
+          </section>
+          <section class="top-nav-panel" data-nav-panel="impact" aria-label="Impact navigation">
+            <a href="#programmes">Collaborative Approach</a>
+            <a href="#programmes">Scalable Solutions</a>
+            <a href="#programmes">Lasting Impact</a>
+          </section>
         </div>
-        <p class="immersive-nav-footer">CSR Trust for SDGs in India</p>
       </nav>
-    </div>
+    </header>
 
     <main id="home">
       <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-motion" aria-hidden="true"></div>
         <div class="hero-copy">
-          <a class="hero-brand" href="#home" aria-label="India SDG Trust home">
-            <img src="assets/india-sdg-trust-logo.png" alt="India SDG Trust">
-          </a>
-          <p class="eyebrow">Collaborate · Implement · Impact</p>
-          <h1 id="hero-title">
-            <span>Sustainable</span>
-            <span>Development</span>
-            <span>Through</span>
-            <em>Partnership.</em>
-          </h1>
-          <p class="hero-lede">
-            We bring together the corporate sector, institutional partners and communities to drive meaningful progress towards India's Sustainable Development Goals.
-          </p>
+          <p class="hero-kicker">Collaborate · Implement · Impact</p>
+          <h1 id="hero-title"><span class="hero-heading-main">Sustainable<br>Development<br>Through</span><span class="hero-heading-accent">Partnerships.</span></h1>
+          <p class="hero-lede">We bring together the corporate sector, institutional partners and communities to drive meaningful progress towards India’s Sustainable Development Goals.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">Explore Our Work <span aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="#partners">Partner With Us</a>
           </div>
-          <a class="scroll-cue" href="#work" aria-label="Scroll to explore">
-            <span class="scroll-arrow" aria-hidden="true">↓</span>
-            <span>Scroll to Explore</span>
-          </a>
         </div>
       </section>
 
@@ -395,8 +393,8 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
-    <script src="live-page.js?v=home-overview-1"></script>
+    <script src="script.js?v=shifting-navigation-5"></script>
+    <script src="live-page.js?v=home-overview-2"></script>
     <script src="story-reel.js?v=3"></script>
     <script src="partner-carousel.js?v=5"></script>
     <script src="footer-effects.js?v=1"></script>

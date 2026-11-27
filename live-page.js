@@ -79,22 +79,6 @@
     100%{ transform: rotate(3deg) translateX(4px); }
   }
 
-  /* ── Cursor glow (desktop) ── */
-  #lp-cursor {
-    position: fixed;
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(231,172,82,.55) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%,-50%);
-    transition: width .2s, height .2s, opacity .3s;
-    opacity: 0;
-    mix-blend-mode: multiply;
-  }
-  #lp-cursor.active { opacity: 1; }
-
-
   /* ── Scroll-cue bounce ── */
   .scroll-cue .scroll-arrow {
     display: inline-block;
@@ -121,7 +105,6 @@
   @media (prefers-reduced-motion: reduce) {
     .sr, .sr-group > * { opacity:1!important; transform:none!important; transition:none!important; }
     .lp-leaf-accent, .scroll-cue .scroll-arrow { animation:none!important; }
-    #lp-cursor { display:none; }
   }
   `;
   const style = document.createElement('style');
@@ -138,29 +121,6 @@
     const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
     bar.style.width = Math.min(pct, 100) + '%';
   }, { passive: true });
-
-  /* ═══════════════════════════════════════════════════
-     2. CURSOR GLOW (fine pointer only)
-  ═══════════════════════════════════════════════════ */
-  if (!reduce && matchMedia('(pointer:fine)').matches) {
-    const cur = document.createElement('div');
-    cur.id = 'lp-cursor';
-    document.body.appendChild(cur);
-    let frameId = 0;
-    let x = -200;
-    let y = -200;
-    window.addEventListener('mousemove', e => {
-      x = e.clientX;
-      y = e.clientY;
-      cur.classList.add('active');
-      if (frameId) return;
-      frameId = requestAnimationFrame(() => {
-        cur.style.left = x + 'px';
-        cur.style.top = y + 'px';
-        frameId = 0;
-      });
-    }, { passive: true });
-  }
 
   /* ═══════════════════════════════════════════════════
      3. INTERSECTION OBSERVER: scroll reveals

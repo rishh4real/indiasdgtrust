@@ -76,6 +76,72 @@ navOverlay?.querySelectorAll("a").forEach((link) => {
   link.tabIndex = -1;
 });
 
+// Shared, shifting navigation panel inspired by the supplied component.
+const shiftingNav = document.querySelector("[data-shifting-nav]");
+const navFlyout = document.querySelector(".top-nav-flyout");
+const navTriggers = [...document.querySelectorAll("[data-nav-tab]")];
+const navPanels = [...document.querySelectorAll("[data-nav-panel]")];
+let activeNavTab = null;
+let closeNavTimer = 0;
+
+function closeShiftingNav() {
+  activeNavTab = null;
+  navFlyout?.classList.remove("is-open");
+  navFlyout?.setAttribute("aria-hidden", "true");
+  navTriggers.forEach((trigger) => {
+    trigger.classList.remove("is-active");
+    trigger.setAttribute("aria-expanded", "false");
+  });
+}
+
+function openShiftingNav(tabName) {
+  const trigger = navTriggers.find((item) => item.dataset.navTab === tabName);
+  if (!trigger || !navFlyout) return;
+
+  window.clearTimeout(closeNavTimer);
+  activeNavTab = tabName;
+  navTriggers.forEach((item) => {
+    const isActive = item === trigger;
+    item.classList.toggle("is-active", isActive);
+    item.setAttribute("aria-expanded", String(isActive));
+  });
+  navPanels.forEach((panel) => panel.classList.toggle("is-active", panel.dataset.navPanel === tabName));
+  navFlyout.dataset.active = tabName;
+  const triggerRect = trigger.getBoundingClientRect();
+  const navRect = shiftingNav.getBoundingClientRect();
+  const flyoutRect = navFlyout.getBoundingClientRect();
+  const triggerCenter = triggerRect.left + triggerRect.width / 2 - navRect.left;
+  const maxLeft = Math.max(0, navRect.width - flyoutRect.width);
+  const flyoutLeft = Math.min(Math.max(0, triggerCenter - flyoutRect.width / 2), maxLeft);
+  const nubLeft = triggerCenter - flyoutLeft;
+  navFlyout.style.setProperty("--flyout-left", `${flyoutLeft}px`);
+  navFlyout.style.setProperty("--nub-left", `${nubLeft}px`);
+  navFlyout.classList.add("is-open");
+  navFlyout.setAttribute("aria-hidden", "false");
+}
+
+function queueCloseShiftingNav() {
+  window.clearTimeout(closeNavTimer);
+  closeNavTimer = window.setTimeout(closeShiftingNav, 160);
+}
+
+navTriggers.forEach((trigger) => {
+  trigger.addEventListener("mouseenter", () => openShiftingNav(trigger.dataset.navTab));
+  trigger.addEventListener("focus", () => openShiftingNav(trigger.dataset.navTab));
+  trigger.addEventListener("click", () => openShiftingNav(trigger.dataset.navTab));
+});
+
+shiftingNav?.addEventListener("mouseenter", () => window.clearTimeout(closeNavTimer));
+navFlyout?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeShiftingNav));
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("[data-shifting-nav]")) closeShiftingNav();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeShiftingNav();
+});
+
 function initLivingHero() {
   if (!hero) return;
 
@@ -216,7 +282,8 @@ function initLivingHero() {
   });
 }
 
-initLivingHero();
+// The hero is a preloaded static WebP so it appears immediately on first paint.
+// Keep the page's other interactions lightweight and avoid injecting animated overlays.
 
 if (hero && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
