@@ -747,6 +747,29 @@ body.nav-open .immersive-nav {
   will-change: transform;
 }
 
+/* A masked duplicate of the photo lets the SDG ring turn independently,
+   while the child, background and copy stay completely still. */
+.hero-sdg-wheel {
+  --wheel-x: 63.5%;
+  --wheel-y: 53%;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 22% 37% at var(--wheel-x) var(--wheel-y), transparent 0 57%, #000 58% 82%, transparent 83% 100%);
+  mask-image: radial-gradient(ellipse 22% 37% at var(--wheel-x) var(--wheel-y), transparent 0 57%, #000 58% 82%, transparent 83% 100%);
+}
+
+.hero-sdg-wheel-art {
+  position: absolute;
+  inset: 0;
+  background: url("assets/hero-sdg-ring-bright.webp") center top / cover no-repeat;
+  transform-origin: var(--wheel-x) var(--wheel-y);
+  animation: sdg-wheel-rotate 46s linear infinite;
+  will-change: transform;
+}
+
 .hero::before {
   position: absolute;
   inset: 0;
@@ -996,6 +1019,16 @@ body.nav-open .immersive-nav {
 @keyframes hero-cinematic-drift {
   from { transform: scale(1); }
   to { transform: scale(1.045) translate3d(-0.65%, 0.3%, 0); }
+}
+
+@keyframes sdg-wheel-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sdg-wheel-art {
+    animation: none;
+  }
 }
 
 .hero-brand {
@@ -3050,6 +3083,16 @@ p {
     background-position: 67% 100%;
     background-size: 155% auto;
     animation: none;
+  }
+
+  .hero-sdg-wheel {
+    --wheel-x: 65%;
+    --wheel-y: 79%;
+  }
+
+  .hero-sdg-wheel-art {
+    background-position: 67% 100%;
+    background-size: 155% auto;
   }
 
   .hero-copy {
