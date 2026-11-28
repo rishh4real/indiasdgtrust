@@ -1261,7 +1261,9 @@ body.nav-open .immersive-nav {
   margin-top: 0.06em;
   color: #d99b0b;
   font-family: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
-  font-size: 1.14em;
+  /* Cormorant's italic x-height reads smaller than the sans-serif title.
+     Lift it slightly so “Partnerships” has the same visual presence. */
+  font-size: 1.3em;
   font-style: italic;
   font-weight: 700;
   letter-spacing: -0.07em;
@@ -4210,6 +4212,223 @@ p {
   .dithered-footer { background: linear-gradient(145deg, #082b3c, #0d4350); }
   .df-band { height: 132px; padding-inline: 0; }
   .df-mark { font-size: clamp(2.9rem, 13.8vw, 5.4rem); }
+}
+
+/* Direct contact area — intentionally blank until final details are supplied. */
+.contact-section {
+  position: relative;
+  padding: clamp(5.75rem, 8vw, 7.5rem) 1.25rem clamp(4.5rem, 7vw, 6.5rem);
+  color: #173d4f;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.72), transparent 24%),
+    linear-gradient(135deg, #f6ead0 0%, #f1dfbd 100%);
+}
+
+.contact-divider {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  height: 43px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(90deg, #a86a0d 0%, #d99b0b 50%, #a86a0d 100%);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.contact-divider::before,
+.contact-divider::after {
+  width: min(22vw, 260px);
+  height: 1px;
+  margin-inline: 1.2rem;
+  content: "";
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.contact-shell {
+  width: min(100%, 1060px);
+  margin-inline: auto;
+}
+
+.contact-heading {
+  margin-bottom: clamp(2rem, 3.5vw, 3.25rem);
+  text-align: center;
+}
+
+.contact-heading p {
+  margin: 0 0 0.55rem;
+  color: #9a6813;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.contact-heading h2 {
+  margin: 0;
+  color: #173d4f;
+  font-family: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
+  font-size: clamp(2.05rem, 3.4vw, 3.35rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid rgba(128, 86, 16, 0.19);
+  border-radius: 17px;
+  background: rgba(255, 253, 248, 0.64);
+  box-shadow: 0 18px 45px rgba(101, 71, 13, 0.1);
+}
+
+.contact-details__item {
+  min-height: clamp(140px, 14vw, 172px);
+  padding: clamp(1.35rem, 2.5vw, 2.3rem);
+}
+
+.contact-details__item + .contact-details__item {
+  border-left: 1px solid rgba(128, 86, 16, 0.18);
+}
+
+.contact-details__item p {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  margin: 0;
+  color: #173d4f;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.contact-details__item p svg {
+  width: 1.12rem;
+  height: 1.12rem;
+  flex: none;
+  fill: none;
+  stroke: #b77b17;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.contact-details__item span {
+  display: block;
+  width: min(100%, 210px);
+  height: 1px;
+  margin-top: clamp(2rem, 3.2vw, 3.1rem);
+  background: rgba(128, 86, 16, 0.25);
+}
+
+@media (max-width: 720px) {
+  .contact-section { padding: 4.8rem 1rem 3.5rem; }
+  .contact-divider { height: 36px; font-size: 0.56rem; }
+  .contact-divider::before, .contact-divider::after { width: 9vw; margin-inline: 0.65rem; }
+  .contact-heading { margin-bottom: 1.7rem; }
+  .contact-heading h2 { font-size: 2rem; }
+  .contact-details { grid-template-columns: 1fr; }
+  .contact-details__item { min-height: 112px; padding: 1.25rem; }
+  .contact-details__item + .contact-details__item { border-top: 1px solid rgba(128, 86, 16, 0.18); border-left: 0; }
+  .contact-details__item span { margin-top: 1.6rem; }
+}
+
+/* One modern grotesk family across the full experience. */
+:root {
+  --site-font: "Helvetica Neue", "Arial Nova", Arial, sans-serif;
+}
+
+body,
+body * {
+  font-family: var(--site-font) !important;
+}
+
+.hero-heading-accent {
+  margin-top: 0.08em;
+  font-size: 1em;
+  font-style: italic;
+  letter-spacing: -0.055em;
+}
+
+/* Reuse the CTSI multicolour rule to carry the visual language through work and programmes. */
+.section-colour-line {
+  display: flex;
+  width: 188px;
+  height: 4px;
+  margin: 0.7rem 0 1.1rem;
+  overflow: hidden;
+  border-radius: 99px;
+}
+
+.section-colour-line span { flex: 1; }
+.section-colour-line span:nth-child(1) { background: #075979; }
+.section-colour-line span:nth-child(2) { background: #e7433a; }
+.section-colour-line span:nth-child(3) { background: #e7ac52; }
+.section-colour-line span:nth-child(4) { background: #67a94c; }
+.section-colour-line span:nth-child(5) { background: #12a2cf; }
+
+.areas-heading .eyebrow::after,
+.programmes-heading .eyebrow::after { display: none; }
+
+/* Keep the vision and mission statements compact once their larger slogans are removed. */
+.about-pillar {
+  min-height: 126px;
+  padding: clamp(0.8rem, 1.15vw, 1.08rem);
+}
+
+.about-pillar p {
+  max-width: 360px;
+  font-size: clamp(0.64rem, 0.7vw, 0.72rem);
+  line-height: 1.32;
+}
+
+.pillar-art { width: min(30%, 175px); }
+
+/* The moving image gallery follows Our Work, so keep it present but much lighter. */
+.story-reel-section { height: clamp(185px, 18vw, 255px); }
+
+@media (max-width: 720px) {
+  .section-colour-line { width: 138px; margin: 0.55rem 0 0.85rem; }
+  .about-pillar { min-height: 0; padding: 1rem; }
+  .story-reel-section { height: 180px; }
+}
+
+.footer-email-box {
+  display: flex;
+  width: min(100%, 210px);
+  min-height: 42px;
+  margin-top: 0.2rem;
+  padding: 0.65rem 0.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(227, 241, 239, 0.74);
+  border: 1px solid rgba(227, 241, 239, 0.28);
+  border-radius: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.footer-email-box svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: #9ad3c1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }
 
 /* Compact the Home About CTSI section while preserving all client copy. */
