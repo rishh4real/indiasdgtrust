@@ -4380,8 +4380,12 @@ body * {
 .section-colour-line span:nth-child(4) { background: #67a94c; }
 .section-colour-line span:nth-child(5) { background: #12a2cf; }
 
+.about-copy .eyebrow::after,
 .areas-heading .eyebrow::after,
-.programmes-heading .eyebrow::after { display: none; }
+.programmes-heading .eyebrow::after {
+  display: none !important;
+  content: none !important;
+}
 
 /* Keep the vision and mission statements compact once their larger slogans are removed. */
 .about-pillar {
