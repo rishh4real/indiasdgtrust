@@ -783,7 +783,7 @@ body.nav-open .immersive-nav {
   height: calc(100svh - var(--navbar-height) + 3rem);
   min-height: calc(100svh - var(--navbar-height) + 3rem);
   padding: clamp(2rem, 5vh, 4.5rem) clamp(1.4rem, 5.6vw, 7.5rem);
-  background: #dce8f3 url("assets/hero-schoolyard-client.png") center center / cover no-repeat;
+  background: #dce8f3 url("assets/hero-schoolyard-client.webp") center center / cover no-repeat;
   overflow: hidden;
   isolation: isolate;
 }
