@@ -1238,7 +1238,7 @@ body.nav-open .immersive-nav {
   max-width: 8.8ch;
   color: #092f56;
   font-family: "Helvetica Neue", "Arial Nova", Arial, sans-serif;
-  font-size: clamp(3rem, 5.25vw, 6.8rem);
+  font-size: clamp(2.75rem, 4.8vw, 6.25rem);
   font-weight: 650;
   line-height: 0.88;
   letter-spacing: -0.055em;
@@ -1273,7 +1273,7 @@ body.nav-open .immersive-nav {
   gap: 1rem;
   margin: 0 0 1.25rem;
   color: #29435b;
-  font-size: clamp(0.66rem, 0.82vw, 0.92rem);
+  font-size: clamp(0.62rem, 0.76vw, 0.86rem);
   font-weight: 800;
   letter-spacing: 0.15em;
   line-height: 1.2;
@@ -1391,7 +1391,7 @@ p {
   max-width: 34rem;
   margin: 1.3rem 0 0;
   color: #29435b;
-  font-size: clamp(0.92rem, 1.05vw, 1.18rem);
+  font-size: clamp(0.86rem, 0.98vw, 1.1rem);
   font-weight: 500;
   line-height: 1.48;
 }
@@ -3517,7 +3517,7 @@ p {
 
   .hero h1 {
     max-width: 13ch;
-    font-size: clamp(2.05rem, 10.25vw, 3.05rem);
+    font-size: clamp(1.9rem, 9.5vw, 2.82rem);
     letter-spacing: -0.05em;
     white-space: normal;
   }
@@ -3540,7 +3540,7 @@ p {
 
   .hero-lede {
     max-width: 29rem;
-    font-size: 0.9rem;
+    font-size: 0.84rem;
     line-height: 1.35;
   }
 
