@@ -111,8 +111,15 @@ function openShiftingNav(tabName) {
   const navRect = shiftingNav.getBoundingClientRect();
   const flyoutRect = navFlyout.getBoundingClientRect();
   const triggerCenter = triggerRect.left + triggerRect.width / 2 - navRect.left;
-  const maxLeft = Math.max(0, navRect.width - flyoutRect.width);
-  const flyoutLeft = Math.min(Math.max(0, triggerCenter - flyoutRect.width / 2), maxLeft);
+  // Keep wider panels inside the viewport, even though the navigation itself
+  // is right-aligned and much narrower than a two-column panel.
+  const viewportInset = 16;
+  const minLeft = viewportInset - navRect.left;
+  const maxLeft = window.innerWidth - navRect.left - flyoutRect.width - viewportInset;
+  const flyoutLeft = Math.min(
+    Math.max(minLeft, triggerCenter - flyoutRect.width / 2),
+    Math.max(minLeft, maxLeft)
+  );
   const nubLeft = triggerCenter - flyoutLeft;
   navFlyout.style.setProperty("--flyout-left", `${flyoutLeft}px`);
   navFlyout.style.setProperty("--nub-left", `${nubLeft}px`);

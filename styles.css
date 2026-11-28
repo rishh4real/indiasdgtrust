@@ -238,7 +238,7 @@ body {
   min-height: 0;
   padding: 1.2rem;
   border: 1px solid rgba(7, 27, 46, 0.12);
-  border-radius: 0.9rem;
+  border-radius: 0;
   background: rgba(255, 253, 248, 0.98);
   box-shadow: 0 22px 52px rgba(2, 13, 25, 0.2);
   opacity: 0;
@@ -256,7 +256,7 @@ body {
 }
 
 .top-nav-flyout[data-active="work"] {
-  width: min(31rem, calc(100vw - 2rem));
+  width: min(58rem, calc(100vw - 2rem));
 }
 
 .top-nav-nub {
@@ -284,14 +284,49 @@ body {
 }
 
 .top-nav-panel[data-nav-panel="work"] {
-  grid-template-columns: minmax(0, 1.35fr) minmax(9rem, 0.85fr);
-  gap: 2rem;
+  grid-template-columns: minmax(22rem, 1fr) minmax(21rem, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(2.5rem, 6vw, 5rem);
 }
 
 .top-nav-panel[data-nav-panel="work"] > div {
   display: grid;
   align-content: start;
   gap: 0.12rem;
+}
+
+.nav-work-intro {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+  color: #586a75 !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.35 !important;
+  text-transform: none !important;
+}
+
+.top-nav-panel[data-nav-panel="work"] > div + div {
+  position: relative;
+  padding-left: clamp(1.8rem, 4vw, 3.6rem);
+}
+
+.top-nav-panel[data-nav-panel="work"] > div + div::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  content: "";
+  background: linear-gradient(180deg, transparent, rgba(210, 157, 28, 0.7) 10%, rgba(210, 157, 28, 0.7) 90%, transparent);
+}
+
+.nav-work-all {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 0.55rem;
+  color: #a87000 !important;
+  font-weight: 800 !important;
 }
 
 .top-nav-panel p {
@@ -305,6 +340,10 @@ body {
 }
 
 .top-nav-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
   padding: 0.62rem 0.7rem;
   border-radius: 0.46rem;
   color: #263f4f;
@@ -314,6 +353,7 @@ body {
   line-height: 1.25;
   text-align: left;
   text-transform: none;
+  overflow-wrap: anywhere;
 }
 
 .top-nav-panel a:hover,
@@ -321,6 +361,21 @@ body {
   color: #075979;
   background: rgba(221, 236, 235, 0.8);
   outline: none;
+}
+
+.top-nav-panel a:not(.nav-work-all)::after {
+  content: "→";
+  color: #d29d1c;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateX(-0.35rem);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.top-nav-panel a:not(.nav-work-all):hover::after,
+.top-nav-panel a:not(.nav-work-all):focus-visible::after {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 @keyframes nav-panel-in {
@@ -728,23 +783,13 @@ body.nav-open .immersive-nav {
   height: calc(100svh - var(--navbar-height) + 3rem);
   min-height: calc(100svh - var(--navbar-height) + 3rem);
   padding: clamp(2rem, 5vh, 4.5rem) clamp(1.4rem, 5.6vw, 7.5rem);
-  background-color: #f8f4ec;
-  background-image: url("assets/hero-sdg-ring-bright.webp");
-  background-position: center top;
-  background-repeat: no-repeat;
-  background-size: cover;
+  background: #dce8f3 url("assets/hero-schoolyard-client.png") center center / cover no-repeat;
   overflow: hidden;
   isolation: isolate;
 }
 
 .hero-motion {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: url("assets/hero-sdg-ring-bright.webp") center top / cover no-repeat;
-  animation: hero-cinematic-drift 28s ease-in-out infinite alternate;
-  transform-origin: 52% 48%;
-  will-change: transform;
+  display: none;
 }
 
 .hero::before {
@@ -752,7 +797,9 @@ body.nav-open .immersive-nav {
   inset: 0;
   z-index: 1;
   content: "";
-  background: linear-gradient(90deg, rgba(255, 253, 248, 0.98) 0%, rgba(255, 253, 248, 0.93) 27%, rgba(255, 253, 248, 0.5) 39%, rgba(255, 253, 248, 0.12) 47%, transparent 55%);
+  background:
+    linear-gradient(90deg, rgba(255, 253, 248, 0.94) 0%, rgba(255, 253, 248, 0.78) 33%, rgba(255, 253, 248, 0.18) 62%, rgba(255, 253, 248, 0.02) 100%),
+    linear-gradient(0deg, rgba(8, 40, 72, 0.1), transparent 44%);
   pointer-events: none;
 }
 
@@ -764,6 +811,118 @@ body.nav-open .immersive-nav {
   content: "";
   background: linear-gradient(180deg, rgba(2, 13, 25, 0), rgba(2, 13, 25, 0.72));
   pointer-events: none;
+}
+
+.hero-ribbon {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(11rem, 27vh, 23rem);
+  pointer-events: none;
+  filter: drop-shadow(0 -1px 0 rgba(255, 248, 222, 0.24));
+}
+
+.hero-ambient {
+  display: none;
+}
+
+.hero-ambient::before,
+.hero-ambient::after {
+  position: absolute;
+  border: 1px solid rgba(9, 49, 80, 0.13);
+  border-radius: 50%;
+  content: "";
+}
+
+.hero-ambient::before {
+  top: 10%;
+  right: 7%;
+  width: min(44vw, 44rem);
+  aspect-ratio: 1;
+}
+
+.hero-ambient::after {
+  top: 17%;
+  right: 14%;
+  width: min(30vw, 30rem);
+  aspect-ratio: 1;
+  border-color: rgba(218, 163, 32, 0.28);
+}
+
+.hero-wheel {
+  position: absolute;
+  z-index: 2;
+  /* Align the ring's hollow centre with the girl's face/body, so the
+     transparent middle is hidden behind her rather than exposed beside her. */
+  right: clamp(-0.5rem, 3.25vw, 4.25rem);
+  bottom: clamp(3rem, 9vw, 10rem);
+  width: min(66vw, 68rem);
+  height: min(94vh, 68rem);
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 9px rgba(255, 255, 255, 0.7))
+    drop-shadow(0 0 28px rgba(255, 211, 82, 0.52))
+    drop-shadow(0 18px 36px rgba(4, 40, 70, 0.2));
+  transform-origin: center;
+  animation: hero-wheel-rotate 72s linear infinite;
+}
+
+.hero-wheel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(0.9);
+  transform-origin: center;
+}
+
+.hero-subject {
+  position: absolute;
+  z-index: 3;
+  right: clamp(-5rem, -5vw, -2rem);
+  bottom: -0.1rem;
+  width: min(70vw, 72rem);
+  height: min(100vh, 64rem);
+  pointer-events: none;
+}
+
+.hero-subject::before {
+  display: none;
+}
+
+.hero-subject img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: drop-shadow(0 0 14px rgba(255, 235, 163, 0.42)) drop-shadow(0 22px 26px rgba(5, 39, 68, 0.3));
+}
+
+/* At tablet widths the transparent cutout otherwise scales to its width,
+   making the girl feel too small next to the headline. Keep her dominant
+   on the right while the content remains readable above the artwork. */
+@media (min-width: 681px) and (max-width: 980px) {
+  .hero-subject {
+    right: -59%;
+    width: 135%;
+    height: 100%;
+  }
+
+  .hero-wheel {
+    right: -48%;
+    bottom: -1%;
+    width: 122%;
+    height: 100%;
+  }
+}
+
+@keyframes hero-wheel-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 
@@ -935,15 +1094,37 @@ body.nav-open .immersive-nav {
 .hero-copy {
   position: relative;
   z-index: 4;
-  max-width: min(47vw, 48rem);
-  transform: none;
+  max-width: min(47vw, 50rem);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: translateY(clamp(-1.25rem, -3.5vh, -3rem));
+}
+
+.hero-principles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.45rem;
+}
+
+.hero-principles span {
+  padding: 0.44rem 0.7rem;
+  color: #0a385b;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(9, 49, 80, 0.19);
+  border-radius: 999px;
 }
 
 .hero h1 {
   max-width: 8.8ch;
-  color: #062e50;
+  color: #092f56;
   font-family: "Helvetica Neue", "Arial Nova", Arial, sans-serif;
-  font-size: clamp(3.1rem, 5.5vw, 7rem);
+  font-size: clamp(3.2rem, 5.65vw, 7.3rem);
   font-weight: 650;
   line-height: 0.88;
   letter-spacing: -0.055em;
@@ -964,7 +1145,7 @@ body.nav-open .immersive-nav {
 
 .hero-heading-accent {
   margin-top: 0.06em;
-  color: #d89c12;
+  color: #d99b0b;
   font-family: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
   font-size: 1.14em;
   font-style: italic;
@@ -977,7 +1158,7 @@ body.nav-open .immersive-nav {
   align-items: center;
   gap: 1rem;
   margin: 0 0 1.25rem;
-  color: #31495a;
+  color: #29435b;
   font-size: clamp(0.66rem, 0.82vw, 0.92rem);
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -989,7 +1170,7 @@ body.nav-open .immersive-nav {
   width: clamp(2.5rem, 4vw, 4rem);
   height: 0.25rem;
   content: "";
-  background: #e0a51a;
+  background: #f1bc3e;
   border-radius: 999px;
 }
 
@@ -1095,7 +1276,7 @@ p {
 .hero-lede {
   max-width: 34rem;
   margin: 1.3rem 0 0;
-  color: #31495a;
+  color: #29435b;
   font-size: clamp(0.92rem, 1.05vw, 1.18rem);
   font-weight: 500;
   line-height: 1.48;
@@ -1106,6 +1287,18 @@ p {
   flex-wrap: wrap;
   gap: 0.85rem;
   margin-top: 1.8rem;
+}
+
+.hero .button-primary {
+  color: #fff;
+  background: #075979;
+  box-shadow: 0 18px 36px rgba(7, 89, 121, 0.22);
+}
+
+.hero .button-secondary {
+  color: #075979;
+  background: rgba(255, 253, 248, 0.56);
+  border-color: rgba(7, 89, 121, 0.28);
 }
 
 .scroll-cue {
@@ -3052,10 +3245,51 @@ p {
     animation: none;
   }
 
+  .hero-ambient {
+    background-size: 3.25rem 3.25rem;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 72%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 72%);
+  }
+
+  .hero-ambient::before {
+    top: auto;
+    right: -25%;
+    bottom: 4%;
+    width: 92vw;
+  }
+
+  .hero-ambient::after {
+    display: none;
+  }
+
+  .hero-subject {
+    right: -12%;
+    bottom: -1.2rem;
+    width: 114%;
+    height: 50%;
+  }
+
+  .hero-wheel {
+    right: -26%;
+    bottom: 14%;
+    width: 122%;
+    height: 47%;
+  }
+
   .hero-copy {
     width: 100%;
     max-width: 100%;
     transform: none;
+  }
+
+  .hero-principles {
+    gap: 0.35rem;
+    margin-top: 0.9rem;
+  }
+
+  .hero-principles span {
+    padding: 0.34rem 0.52rem;
+    font-size: 0.58rem;
   }
 
   .hero h1 {
@@ -3392,8 +3626,29 @@ p {
     overflow-y: auto;
   }
 
+  .top-nav-flyout[data-active="work"] {
+    width: auto;
+  }
+
   .top-nav-panel[data-nav-panel="work"] {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 1.1rem;
+  }
+
+  .top-nav-panel[data-nav-panel="work"] > div + div {
+    padding-top: 1rem;
+    padding-left: 0;
+    border-top: 1px solid rgba(210, 157, 28, 0.45);
+  }
+
+  .top-nav-panel[data-nav-panel="work"] > div + div::before {
+    display: none;
+  }
+
+  .nav-work-all {
+    grid-column: 1;
+    margin-top: 0;
   }
 
   :root {

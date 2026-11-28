@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="assets/hero-sdg-ring-bright.webp" as="image" type="image/webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=hero-sdg-inspiration-2">
+  <link rel="stylesheet" href="styles.css?v=hero-dark-1">
   </head>
   <body>
     <header class="top-navbar">
@@ -23,38 +23,54 @@
         <img src="assets/india-sdg-trust-logo.png" alt="India SDG Trust">
       </a>
       <nav class="top-navbar-links" data-shifting-nav aria-label="Main navigation">
-        <button class="top-nav-trigger" type="button" data-nav-tab="about" aria-expanded="false" aria-controls="nav-flyout">About</button>
+        <button class="top-nav-trigger" type="button" data-nav-tab="about" aria-expanded="false" aria-controls="nav-flyout">About Us</button>
         <button class="top-nav-trigger" type="button" data-nav-tab="work" aria-expanded="false" aria-controls="nav-flyout">Our Work</button>
         <button class="top-nav-trigger" type="button" data-nav-tab="impact" aria-expanded="false" aria-controls="nav-flyout">Impact</button>
-        <a href="#partners">Partners</a>
+        <button class="top-nav-trigger" type="button" data-nav-tab="knowledge" aria-expanded="false" aria-controls="nav-flyout">Knowledge Hub</button>
+        <button class="top-nav-trigger" type="button" data-nav-tab="partnerships" aria-expanded="false" aria-controls="nav-flyout">Partnerships</button>
         <a href="#footer">Contact</a>
         <div class="top-nav-flyout" id="nav-flyout" aria-hidden="true">
           <span class="top-nav-nub" aria-hidden="true"></span>
           <section class="top-nav-panel" data-nav-panel="about" aria-label="About navigation">
             <a href="#about">About CTSI</a>
-            <a href="#about">Vision</a>
-            <a href="#about">Mission</a>
-            <a href="#about">Our Model</a>
+            <a href="#about">Vision &amp; Mission</a>
+            <a href="#about">Trustees</a>
+            <a href="#about">Governance &amp; Management</a>
           </section>
           <section class="top-nav-panel" data-nav-panel="work" aria-label="Our Work navigation">
+            <p class="nav-work-intro">Explore the areas where we create lasting change.</p>
             <div>
               <p>Focus areas</p>
-              <a href="#work">Environment &amp; Climate Action</a>
-              <a href="#work">Education &amp; Skills</a>
-              <a href="#work">Sustainable Livelihoods</a>
-              <a href="#work">Inclusive Development</a>
+              <a href="#work">Sustainable Environment &amp; Resilient Communities</a>
+              <a href="#work">Youth Empowerment &amp; Livelihoods</a>
+              <a href="#work">Education &amp; Career Pathways</a>
+              <a href="#work">Inclusion &amp; Equal Opportunities</a>
             </div>
             <div>
               <p>Programmes</p>
               <a href="#programmes">Swachh Halar</a>
-              <a href="#programmes">YuWaah</a>
-              <a href="#programmes">EcoDRR</a>
+              <a href="#programmes">Eco-DRR</a>
+              <a href="#programmes">Passport to Earning (P2E)</a>
+              <a href="#programmes">Unlocking Young People's Potential</a>
+              <a href="#programmes">Strengthening Access to Career Guidance</a>
+              <a href="#programmes">Inclusive School-to-Work Transitions</a>
             </div>
+            <a class="nav-work-all" href="#programmes">View all programmes <span aria-hidden="true">→</span></a>
           </section>
           <section class="top-nav-panel" data-nav-panel="impact" aria-label="Impact navigation">
-            <a href="#programmes">Collaborative Approach</a>
-            <a href="#programmes">Scalable Solutions</a>
-            <a href="#programmes">Lasting Impact</a>
+            <a href="#programmes">At a Glance</a>
+            <a href="#field-stories">Case Studies</a>
+            <a href="#field-stories">Stories from the Ground</a>
+          </section>
+          <section class="top-nav-panel" data-nav-panel="knowledge" aria-label="Knowledge Hub navigation">
+            <a href="#programmes">Publications</a>
+            <a href="#programmes">Reports</a>
+            <a href="#field-stories">Insights</a>
+          </section>
+          <section class="top-nav-panel" data-nav-panel="partnerships" aria-label="Partnerships navigation">
+            <a href="#partners">Corporate Partnerships</a>
+            <a href="#partners">Government Partnerships</a>
+            <a href="#partners">Implementing Partners</a>
           </section>
         </div>
       </nav>
@@ -63,10 +79,13 @@
     <main id="home">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-motion" aria-hidden="true"></div>
+        <div class="hero-ambient" aria-hidden="true"></div>
+        <div class="hero-wheel" aria-hidden="true"><img src="assets/hero-sdg-wheel-client.png" alt=""></div>
+        <div class="hero-subject" aria-hidden="true"><img src="assets/hero-girl-cutout-client.png" alt=""></div>
         <div class="hero-copy">
           <p class="hero-kicker">Collaborate · Implement · Impact</p>
           <h1 id="hero-title"><span class="hero-heading-main">Sustainable<br>Development<br>Through</span><span class="hero-heading-accent">Partnerships.</span></h1>
-          <p class="hero-lede">We bring together the corporate sector, institutional partners and communities to drive meaningful progress towards India’s Sustainable Development Goals.</p>
+          <p class="hero-lede">We bring together corporates, institutions, development partners and communities to develop collaborative solutions, deliver impactful programmes and accelerate progress towards India’s Sustainable Development Goals.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">Explore Our Work <span aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="#partners">Partner With Us</a>
@@ -102,7 +121,7 @@
           <div>
             <p class="eyebrow">Our Work</p>
             <h2 id="areas-title">Our Areas of Work</h2>
-            <p>We focus on key development areas that contribute to a more inclusive, resilient and sustainable India, in alignment with the Sustainable Development Goals.</p>
+            <p>Our work is guided by a commitment to inclusive growth, sustainable solutions and lasting positive change, creating opportunities for individuals and local communities.</p>
           </div>
           <a class="see-all-link" href="#programmes">See All <span aria-hidden="true">→</span></a>
         </div>
@@ -113,8 +132,8 @@
             <div class="area-image">
               <img src="assets/work-environment.png" alt="Green mountain valley and river representing environment and climate action">
             </div>
-            <h3>Environment<br>&amp; Climate Action</h3>
-            <p>Promoting sustainable practices, climate resilience and a cleaner, healthier environment.</p>
+            <h3>Sustainable Environment<br>&amp; Resilient Communities</h3>
+            <p>Promoting sustainable practices and strengthening community resilience for a healthier environment and a more sustainable future.</p>
             <a class="learn-link" href="#programmes">Learn More <span aria-hidden="true">→</span></a>
           </article>
 
@@ -123,8 +142,8 @@
             <div class="area-image">
               <img src="assets/work-education.png" alt="Students walking with school bags representing education and skills">
             </div>
-            <h3>Education<br>&amp; Skills</h3>
-            <p>Expanding access to quality education, digital learning and future-ready skills for inclusive growth.</p>
+            <h3>Youth Empowerment<br>&amp; Livelihoods</h3>
+            <p>Equipping young people with the skills, knowledge and opportunities to build meaningful livelihoods and realise their potential.</p>
             <a class="learn-link" href="#programmes">Learn More <span aria-hidden="true">→</span></a>
           </article>
 
@@ -133,8 +152,8 @@
             <div class="area-image">
               <img src="assets/work-livelihoods.png" alt="Community members walking together representing sustainable livelihoods">
             </div>
-            <h3>Sustainable<br>Livelihoods</h3>
-            <p>Creating economic opportunities and resilient communities through sustainable livelihoods.</p>
+            <h3>Education &amp;<br>Career Pathways</h3>
+            <p>Expanding access to quality education, career guidance and pathways that enable informed choices and successful transitions to employment.</p>
             <a class="learn-link" href="#programmes">Learn More <span aria-hidden="true">→</span></a>
           </article>
 
@@ -143,8 +162,8 @@
             <div class="area-image">
               <img src="assets/work-inclusive.png" alt="Children standing together representing inclusive development">
             </div>
-            <h3>Inclusive<br>Development</h3>
-            <p>Supporting marginalised communities and ensuring equitable opportunities for all.</p>
+            <h3>Inclusion &amp;<br>Equal Opportunities</h3>
+            <p>Advancing equitable access to opportunities and enabling individuals, particularly those facing barriers, to participate and thrive.</p>
             <a class="learn-link" href="#programmes">Learn More <span aria-hidden="true">→</span></a>
           </article>
         </div>
@@ -157,9 +176,9 @@
             <div class="about-colour-line" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span>
             </div>
-            <h2>Shared purpose.<br><em>Lasting progress.</em></h2>
+            <h2>Rooted in purpose.<br><em>Driven by impact.</em></h2>
             <p class="about-lede">
-              CSR Trust for SDGs in India is an independent charitable trust that brings together corporate resources, institutional expertise and community priorities. Working within India's CSR framework, CTSI supports SDG-aligned programmes designed to create measurable social, economic and environmental outcomes.
+              The CSR Trust for SDGs in India (CTSI), also known as the India SDG Trust, is an independent charitable trust established to drive larger, out-of-the-box collaborations within the Indian private sector towards SDG achievements. Working within India’s CSR framework, CTSI supports SDG-aligned programmes designed to create measurable social, economic and environmental outcomes.
             </p>
             <a class="button button-primary about-cta" href="#programmes">Explore Our Approach <span aria-hidden="true">→</span></a>
           </div>
@@ -174,14 +193,14 @@
             <span>01</span>
             <div>
               <h3>Vision</h3>
-              <p>A dependable platform for collaborations that advance India's Sustainable Development Goals.</p>
+              <p>To contribute to an inclusive, equitable and sustainable India where every individual and community has the opportunity to thrive.</p>
             </div>
           </article>
           <article class="about-pillar about-pillar--mission">
             <span>02</span>
             <div>
               <h3>Mission</h3>
-              <p>Strategic partnerships and programmes aligned with India's CSR framework and national SDG indicators.</p>
+              <p>To drive impactful partnerships among diverse stakeholders, mobilising collective action to develop and implement sustainable, inclusive and scalable solutions that improve lives and strengthen communities.</p>
             </div>
           </article>
           <article class="about-pillar about-pillar--model">
@@ -229,7 +248,7 @@
               </div>
               <div class="programme-body">
                 <p class="programme-type">Nayara Energy · CSR</p>
-                <h3>Swachh Halar</h3>
+                <h3>Project Swachh Halar</h3>
                 <p>Integrated solid waste management and circular economy solutions for cleaner communities.</p>
                 <a href="#partners">Learn More <span aria-hidden="true">→</span></a>
               </div>
@@ -243,7 +262,7 @@
               </div>
               <div class="programme-body">
                 <p class="programme-type">UNICEF</p>
-                <h3>YuWaah</h3>
+                <h3>Eco-DRR</h3>
                 <p>Equipping young people with skills, leadership and opportunities for a brighter future.</p>
                 <a href="#partners">Learn More <span aria-hidden="true">→</span></a>
               </div>
@@ -257,7 +276,7 @@
               </div>
               <div class="programme-body">
                 <p class="programme-type">UNICEF</p>
-                <h3>EcoDRR</h3>
+                <h3>Passport to Earning (P2E)</h3>
                 <p>Building climate-resilient communities through ecosystem restoration and nature-led action.</p>
                 <a href="#partners">Learn More <span aria-hidden="true">→</span></a>
               </div>
@@ -393,7 +412,7 @@
       </div>
     </footer>
 
-    <script src="script.js?v=shifting-navigation-5"></script>
+    <script src="script.js?v=shifting-navigation-6"></script>
     <script src="live-page.js?v=home-overview-2"></script>
     <script src="story-reel.js?v=3"></script>
     <script src="partner-carousel.js?v=5"></script>
