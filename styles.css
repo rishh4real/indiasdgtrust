@@ -4356,9 +4356,11 @@ body * {
 
 .hero-heading-accent {
   margin-top: 0.08em;
-  font-size: 1em;
+  font-family: "Cormorant Garamond", "Source Serif 4", Georgia, serif !important;
+  font-size: 1.22em;
   font-style: italic;
-  letter-spacing: -0.055em;
+  font-weight: 700;
+  letter-spacing: -0.07em;
 }
 
 /* Reuse the CTSI multicolour rule to carry the visual language through work and programmes. */
