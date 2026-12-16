@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..700;1,400..700&display=swap");
+
 :root {
   --blue: #075979;
   --blue-dark: #071b2e;
@@ -1267,6 +1269,13 @@ body.nav-open .immersive-nav {
   font-style: italic;
   font-weight: 700;
   letter-spacing: -0.07em;
+}
+
+/* Hero-only type pairing: a warm humanist sans alongside the italic display word. */
+.hero-heading-main {
+  font-family: "Figtree", "Helvetica Neue", "Arial Nova", Arial, sans-serif !important;
+  font-weight: 600;
+  letter-spacing: -0.06em;
 }
 
 .hero-kicker {
@@ -3784,7 +3793,6 @@ p {
   overflow: hidden;
 }
 
-@media (max-width: 700px) {
   .top-navbar {
     display: flex;
     padding: 0.55rem 0.85rem;
@@ -4355,11 +4363,12 @@ body * {
 }
 
 .hero-heading-accent {
-  margin-top: 0.08em;
+  margin-top: -0.04em;
   font-family: "Cormorant Garamond", "Source Serif 4", Georgia, serif !important;
   font-size: 1.22em;
   font-style: italic;
   font-weight: 700;
+  line-height: 0.84;
   letter-spacing: -0.07em;
 }
 
@@ -4437,6 +4446,40 @@ body * {
   stroke-width: 1.7;
 }
 
+/* Compact footer: preserve the structure while halving its visual footprint. */
+.footer-main {
+  padding: clamp(2rem, 3.5vw, 3.1rem) clamp(1.25rem, 5vw, 5rem) 1.25rem;
+  gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.footer-brand { font-size: clamp(1.35rem, 1.8vw, 1.85rem); }
+
+.footer-brand-block > p {
+  margin-top: 0.65rem;
+  font-size: clamp(0.78rem, 0.95vw, 0.95rem);
+  line-height: 1.45;
+}
+
+.footer-main nav { gap: 0.55rem; }
+.footer-main nav p { margin-bottom: 0.45rem; }
+.footer-main nav a { font-size: 0.86rem; }
+.footer-status { margin-top: 0.85rem !important; font-size: 0.76rem !important; }
+
+.df-band { height: clamp(100px, 11vw, 182px); }
+
+.df-mark {
+  color: rgba(232, 247, 244, 0.055);
+  font-size: clamp(3.1rem, 10.5vw, 11rem);
+  text-shadow: 0 0 18px rgba(206, 255, 236, 0.035);
+}
+
+@media (max-width: 720px) {
+  .footer-main { padding: 2rem 1.25rem 1.1rem; gap: 1.35rem 1.25rem; }
+  .footer-brand-block > p { margin-top: 0.55rem; }
+  .df-band { height: 68px; }
+  .df-mark { font-size: clamp(2.2rem, 10.5vw, 4.1rem); }
+}
+
 /* Compact the Home About CTSI section while preserving all client copy. */
 .intro-section {
   padding-top: clamp(2.25rem, 3vw, 3rem);
@@ -4503,4 +4546,410 @@ body * {
   .about-visual img { max-height: 290px; }
   .about-pillars { gap: 0.7rem; }
   .about-pillar { min-height: 0; padding: 1.25rem; }
+}
+
+/* Final hero pairing override: keep the main title distinct but sympathetic to the serif italic. */
+.hero-heading-main {
+  font-family: "Figtree", "Helvetica Neue", "Arial Nova", Arial, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.06em !important;
+}
+
+.hero-heading-accent {
+  margin-top: -0.04em !important;
+  line-height: 0.84 !important;
+}
+
+/* A compact three-dot navigation control for phones. */
+.mobile-nav-toggle,
+.mobile-nav-panel {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .top-navbar {
+    position: relative;
+    justify-content: space-between;
+    min-height: 4.1rem;
+    padding: 0.55rem 1rem;
+  }
+
+  .top-navbar-links {
+    display: none !important;
+  }
+
+  .mobile-nav-toggle {
+    display: grid;
+    width: 2.45rem;
+    height: 2.2rem;
+    place-content: center end;
+    gap: 0.38rem;
+    padding: 0;
+    color: #0a2f55;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+  }
+
+  .mobile-nav-toggle span {
+    display: block;
+    width: 1.7rem;
+    height: 0.125rem;
+    background: currentColor;
+    border-radius: 999px;
+    transform-origin: center;
+    transition: width 220ms cubic-bezier(.2,.8,.2,1), transform 220ms cubic-bezier(.2,.8,.2,1), background-color 180ms ease;
+  }
+
+  .mobile-nav-toggle span:first-child { width: 0.95rem; }
+
+  .mobile-nav-toggle[aria-expanded="true"] span { width: 1.55rem; }
+  .mobile-nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(0.25rem) rotate(45deg); }
+  .mobile-nav-toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(-0.25rem) rotate(-45deg); }
+
+  .mobile-nav-panel {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.35rem);
+    right: 1rem;
+    left: 1rem;
+    display: grid;
+    gap: 0;
+    padding: 0.5rem;
+    pointer-events: none;
+    visibility: hidden;
+    background: rgba(255, 253, 248, 0.98);
+    border: 1px solid rgba(10, 47, 85, 0.13);
+    border-radius: 1rem;
+    box-shadow: 0 20px 38px rgba(10, 47, 85, 0.18);
+    opacity: 0;
+    transform: translateY(-0.6rem);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+  }
+
+  .mobile-nav-panel.is-open {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mobile-nav-panel a {
+    padding: 0.85rem 0.9rem;
+    color: #0a2f55;
+    font-size: 0.83rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    border-radius: 0.65rem;
+  }
+
+  .mobile-nav-panel a:active,
+  .mobile-nav-panel a:focus-visible {
+    color: #fffdf8;
+    background: #0a647f;
+    outline: none;
+  }
+}
+
+/* Mobile navigation becomes an off-canvas drawer with expandable sections. */
+@media (max-width: 700px) {
+  body.mobile-nav-open { overflow: hidden; }
+
+  .mobile-nav-panel {
+    position: fixed;
+    z-index: 35;
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: min(82vw, 23rem);
+    min-height: 100dvh;
+    max-height: none;
+    padding: 0;
+    overflow-y: auto;
+    pointer-events: none;
+    visibility: visible;
+    background: #fffdf8;
+    border: 0;
+    border-radius: 0;
+    box-shadow: 20px 0 46px rgba(7, 27, 46, 0.23);
+    opacity: 1;
+    transform: translateX(-104%);
+    transition: transform 320ms cubic-bezier(.2,.82,.2,1);
+  }
+
+  .mobile-nav-panel.is-open {
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  .mobile-nav-panel__inner {
+    min-height: 100dvh;
+    padding: 5.8rem 1.35rem 2rem;
+  }
+
+  .mobile-nav-panel__label {
+    margin: 0 0 1.3rem;
+    color: #55909a;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .mobile-nav-parent,
+  .mobile-nav-contact {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 0;
+    color: #092f56;
+    font: 600 1rem/1.2 var(--site-font);
+    letter-spacing: -0.025em;
+    text-align: left;
+    text-transform: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(7, 27, 46, 0.12);
+  }
+
+  .mobile-nav-parent span {
+    color: #d99b0b;
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 0.8;
+    transition: transform 180ms ease;
+  }
+
+  .mobile-nav-parent[aria-expanded="true"] span { transform: rotate(45deg); }
+
+  .mobile-nav-submenu {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 280ms ease, opacity 180ms ease;
+  }
+
+  .mobile-nav-submenu[hidden] { display: none; }
+
+  .mobile-nav-submenu.is-open {
+    max-height: 18rem;
+    opacity: 1;
+  }
+
+  .mobile-nav-submenu a {
+    display: flex;
+    width: 100%;
+    min-height: 0;
+    padding: 0.42rem 0 0.42rem 1rem;
+    color: #50707d;
+    font-size: 0.79rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    border: 0;
+    border-left: 2px solid rgba(217, 155, 11, 0.44);
+    border-radius: 0;
+  }
+
+  .mobile-nav-submenu.is-open a:first-child { padding-top: 0.8rem; }
+  .mobile-nav-submenu.is-open a:last-child { padding-bottom: 0.9rem; }
+
+  .mobile-nav-contact {
+    margin-top: 0.7rem;
+    color: #d99b0b;
+    border-bottom: 0;
+  }
+}
+
+/* Phone-only hero composition: centre the child, layer the SDG ring behind,
+   and keep the message low on the image like a campaign cover. */
+@media (max-width: 700px) {
+  .hero {
+    align-items: stretch;
+    min-height: calc(100svh - var(--navbar-height));
+    height: calc(100svh - var(--navbar-height));
+    padding: 0;
+    background-position: center center;
+    background-size: cover;
+  }
+
+  /* Use the exact same schoolyard treatment as laptop — no navy mobile tint. */
+  .hero::before {
+    background:
+      linear-gradient(90deg, rgba(255, 253, 248, 0.94) 0%, rgba(255, 253, 248, 0.78) 33%, rgba(255, 253, 248, 0.18) 62%, rgba(255, 253, 248, 0.02) 100%),
+      linear-gradient(0deg, rgba(8, 40, 72, 0.1), transparent 44%);
+  }
+
+  .hero-wheel {
+    right: auto;
+    bottom: 20%;
+    left: -10%;
+    width: 120%;
+    height: 68%;
+    opacity: 0.9;
+  }
+
+  .hero-wheel img { transform: scale(0.92); }
+
+  .hero-subject {
+    right: auto;
+    bottom: 10%;
+    left: 50%;
+    width: 112%;
+    height: 72%;
+    transform: translateX(-50%);
+  }
+
+  .hero-subject img {
+    object-position: center bottom;
+    filter: drop-shadow(0 0 12px rgba(255, 239, 181, 0.36)) drop-shadow(0 18px 24px rgba(5, 39, 68, 0.28));
+  }
+
+  .hero-copy {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.35rem;
+    left: 1.25rem;
+    z-index: 5;
+    width: auto;
+    max-width: 22rem;
+    transform: none;
+  }
+
+  .hero-kicker,
+  .hero-lede,
+  .hero-principles,
+  .hero .button-secondary {
+    display: none;
+  }
+
+  .hero h1 {
+    max-width: 11.5ch;
+    color: #fffdf8;
+    font-size: clamp(2.05rem, 9.2vw, 2.8rem);
+    font-weight: 600;
+    line-height: 0.91;
+    letter-spacing: -0.065em;
+    text-shadow: 0 2px 18px rgba(5, 25, 45, 0.32);
+  }
+
+  .hero-heading-accent {
+    color: #f4bb4e;
+    text-shadow: none;
+  }
+
+  .hero-actions {
+    display: flex;
+    margin-top: 1rem;
+  }
+
+  .hero .button-primary {
+    width: fit-content;
+    min-width: 0;
+    padding: 0.78rem 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Final compact sizing for the mobile-only campaign cover. */
+@media (max-width: 700px) {
+  .hero {
+    min-height: clamp(33rem, 72svh, 39rem);
+    height: clamp(33rem, 72svh, 39rem);
+  }
+
+  .hero-wheel {
+    bottom: 24%;
+    left: 4%;
+    width: 92%;
+    height: 56%;
+  }
+
+  .hero-subject {
+    bottom: 8%;
+    width: 96%;
+    height: 68%;
+  }
+
+  .hero-copy { bottom: 1.1rem; }
+}
+
+/* Keep tablet hero balanced instead of using the oversized desktop cut-out crop. */
+@media (min-width: 701px) and (max-width: 980px) {
+  .hero {
+    min-height: min(74svh, 46rem);
+    height: min(74svh, 46rem);
+  }
+
+  .hero-wheel {
+    right: auto;
+    bottom: 10%;
+    left: 11%;
+    width: 78%;
+    height: 76%;
+  }
+
+  .hero-subject {
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    width: 78%;
+    height: 84%;
+    transform: translateX(-50%);
+  }
+
+  .hero-copy {
+    align-self: flex-end;
+    max-width: min(64vw, 34rem);
+    transform: translateY(-1.5rem);
+  }
+}
+
+/* A denser About CTSI section on laptop and tablet screens. */
+@media (min-width: 701px) {
+  .intro-section {
+    padding-top: clamp(2rem, 3.2vw, 3.25rem);
+    padding-bottom: clamp(2.15rem, 3.4vw, 3.4rem);
+  }
+
+  .about-layout {
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .about-copy h2 {
+    font-size: clamp(2.4rem, 3vw, 3.5rem);
+    line-height: 0.94;
+  }
+
+  .about-lede {
+    max-width: 56ch;
+    margin-top: 0.85rem;
+    font-size: clamp(0.92rem, 1vw, 1.04rem);
+    line-height: 1.46;
+  }
+
+  .about-cta { margin-top: 0.9rem; }
+  .about-visual img { max-height: 315px; }
+
+  .about-pillars {
+    margin-top: clamp(0.9rem, 1.35vw, 1.2rem);
+    gap: clamp(0.65rem, 1vw, 0.9rem);
+  }
+
+  .about-pillar {
+    min-height: 124px;
+    padding: clamp(0.85rem, 1.2vw, 1.1rem);
+  }
+
+  .about-pillar p {
+    font-size: clamp(0.68rem, 0.8vw, 0.8rem);
+    line-height: 1.35;
+  }
 }

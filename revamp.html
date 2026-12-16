@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>India SDG Trust | Revamp Preview</title>
+    <meta name="description" content="A visual revamp preview for India SDG Trust.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/hero-recycling-landscape.webp" fetchpriority="high">
+    <link rel="stylesheet" href="revamp.css?v=gallery-loop-1">
+  </head>
+  <body>
+    <header class="revamp-header" data-header>
+      <a class="revamp-brand" href="#home" aria-label="India SDG Trust home">
+        <img src="assets/india-sdg-trust-logo-revamp.webp" alt="India SDG Trust" decoding="async">
+      </a>
+
+      <button class="revamp-menu-button" type="button" aria-expanded="false" aria-controls="revamp-navigation" data-menu-button>
+        <span class="sr-only">Open navigation</span>
+        <span></span><span></span>
+      </button>
+
+      <nav class="revamp-navigation" id="revamp-navigation" aria-label="Primary navigation" data-navigation>
+        <a class="is-current" href="#home">Home</a>
+        <button type="button" data-dropdown-trigger aria-expanded="false" aria-controls="about-menu">About Us <span aria-hidden="true">⌄</span></button>
+        <button type="button" data-dropdown-trigger aria-expanded="false" aria-controls="work-menu">Our Work <span aria-hidden="true">⌄</span></button>
+        <a href="#impact">Impact</a>
+        <a href="#partners">Partnerships</a>
+        <a href="#insights">Knowledge Hub</a>
+        <a href="#contact">Contact</a>
+
+        <div class="nav-dropdown" id="about-menu" data-dropdown hidden>
+          <a href="#about">About CTSI</a>
+          <a href="#about">Vision &amp; Mission</a>
+          <a href="#about">Governance</a>
+        </div>
+        <div class="nav-dropdown nav-dropdown--work" id="work-menu" data-dropdown hidden>
+          <div>
+            <p>Focus areas</p>
+            <a href="#impact">Climate &amp; Environment</a>
+            <a href="#impact">Youth &amp; Skills</a>
+            <a href="#impact">Inclusive Development</a>
+          </div>
+          <div>
+            <p>Programmes</p>
+            <a href="#impact">Swachh Halar</a>
+            <a href="#impact">YuWaah</a>
+            <a href="#impact">EcoDRR</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="revamp-hero" aria-labelledby="revamp-title">
+        <img class="revamp-hero__image" data-hero-image src="assets/hero-recycling-landscape.webp" alt="A recycling symbol made of green plants above community, education, renewable energy and livelihood items" fetchpriority="high" decoding="async">
+        <div class="revamp-hero__content">
+          <p class="revamp-kicker">Collaborate · Implement · Impact</p>
+          <h1 id="revamp-title"><span>Advancing Sustainable Development </span><span>through Collective Action</span></h1>
+        </div>
+        <p class="revamp-hero__statement">Connecting Purpose. Creating Lasting Impact.</p>
+        <a class="revamp-scroll" href="#about" aria-label="Scroll to the next section"><span aria-hidden="true"></span></a>
+      </section>
+
+      <section class="ctsi-impact" id="about" aria-labelledby="ctsi-title">
+        <div class="ctsi-about">
+          <p class="section-label">About CTSI</p>
+          <span class="sdg-accent-rule" aria-hidden="true"></span>
+          <h2 id="ctsi-title">Rooted in Purpose.<br>Driven by Impact.</h2>
+          <p>The CSR Trust for SDGs in India (CTSI), also known as the India SDG Trust, is an independent charitable trust established to drive larger, out-of-the-box collaborations within the Indian private sector towards SDG achievements. Working within India’s CSR framework, CTSI supports SDG-aligned programmes designed to create measurable social, economic and environmental outcomes.</p>
+          <a href="#impact" class="ctsi-button">Explore Our Approach <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="ctsi-principles" aria-label="Vision and Mission">
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M12 24s4.5-7 12-7 12 7 12 7-4.5 7-12 7-12-7-12-7Z"/><circle cx="24" cy="24" r="3"/></svg>
+            <p class="section-label">Our Vision</p>
+            <p>To contribute to an inclusive, equitable and sustainable India where every individual and community has the opportunity to thrive.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="m17 30 5-5 4 4 7-8"/><path d="M28 21h5v5"/></svg>
+            <p class="section-label">Our Mission</p>
+            <p>To drive impactful partnerships among diverse stakeholders, mobilising collective action to develop and implement sustainable, inclusive and scalable solutions that improve lives and strengthen communities.</p>
+          </article>
+        </div>
+        <div class="ctsi-numbers" id="impact" aria-labelledby="impact-title" data-impact-section>
+          <p class="section-label">Progress you can see</p>
+          <span class="sdg-accent-rule" aria-hidden="true"></span>
+          <h2 id="impact-title">Our impact in numbers</h2>
+          <div class="impact-flow">
+            <svg class="impact-flow__path" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 200 C50 200 50 172 100 172 S150 228 200 228 S250 200 300 200 S350 172 400 172 S450 228 500 228 S550 200 600 200 S650 172 700 172 S750 228 800 228 S850 200 900 200 S950 172 1000 172 S1050 228 1100 228 S1150 200 1200 200" />
+              <g class="impact-flow__points"><circle cx="0" cy="200" r="6"/><circle cx="100" cy="172" r="4"/><circle cx="300" cy="200" r="4"/><circle cx="500" cy="228" r="4"/><circle cx="700" cy="172" r="4"/><circle cx="900" cy="200" r="4"/><circle cx="1100" cy="228" r="4"/><circle cx="1200" cy="200" r="6"/></g>
+            </svg>
+            <article class="impact-stat impact-stat--top"><img class="impact-stat__icon" src="assets/impact-women-girls.webp" alt="" aria-hidden="true"><strong class="impact-count" data-count-value="10" data-count-suffix="L">10L</strong><p>Women &amp; Girls Reached</p><small>Disha</small></article>
+            <article class="impact-stat impact-stat--bottom"><img class="impact-stat__icon" src="assets/impact-households.webp" alt="" aria-hidden="true"><strong class="impact-count" data-count-value="50" data-count-suffix="K+">50K+</strong><p>Households Covered</p><small>Swachh Halar</small></article>
+            <article class="impact-stat impact-stat--top"><img class="impact-stat__icon" src="assets/impact-youth-skilled.webp" alt="" aria-hidden="true"><strong class="impact-count" data-count-value="25" data-count-suffix="K+">25K+</strong><p>Youth Skilled</p><small>PROGRESS</small></article>
+            <article class="impact-stat impact-stat--bottom"><img class="impact-stat__icon" src="assets/impact-waste.webp" alt="" aria-hidden="true"><strong class="impact-count" data-count-value="1300" data-count-suffix="+">1,300+</strong><p>Tonnes of Waste Segregated</p><small>Swachh Halar</small></article>
+            <article class="impact-stat impact-stat--top"><img class="impact-stat__icon" src="assets/impact-enterprises.webp" alt="" aria-hidden="true"><strong class="impact-count" data-count-value="1074">1,074</strong><p>Youth-led Enterprises</p><small>PROGRESS</small></article>
+            <article class="impact-stat impact-stat--bottom"><img class="impact-stat__icon" src="assets/impact-trainees.webp" alt="" aria-hidden="true"><strong class="impact-count" data-count-value="11" data-count-suffix="K+">11K+</strong><p>Entrepreneurship Trainees</p><small>PROGRESS</small></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="revamp-work" id="work" aria-labelledby="work-title">
+        <header class="work-intro">
+          <p class="section-label">Our Work</p>
+          <span class="sdg-accent-rule" aria-hidden="true"></span>
+          <h2 id="work-title">Impact in action.</h2>
+          <p>Our work is guided by a commitment to inclusive growth, sustainable solutions and lasting positive change, creating opportunities for individuals and local communities.</p>
+        </header>
+        <div class="work-pillars" data-work-tabs aria-label="Explore our work focus areas">
+          <button class="work-pillar is-active" type="button" aria-pressed="true" aria-label="Sustainable Environment and Resilient Communities" data-work-index="01" data-work-title="Sustainable Environment &amp; Resilient Communities" data-work-description="Promoting sustainable environmental practices through responsible waste management, circular economy initiatives and climate resilience, while strengthening communities to build a healthier and more sustainable future." data-work-image="assets/work-feature-01.webp"><img src="assets/work-logo-01.webp" alt="" loading="lazy" decoding="async"><span>Sustainable Environment<br>&amp; Resilient Communities</span></button>
+          <button class="work-pillar" type="button" aria-pressed="false" aria-label="Youth Empowerment and Livelihoods" data-work-index="02" data-work-title="Youth Empowerment &amp; Livelihoods" data-work-description="Empowering young people with practical skills, entrepreneurial opportunities and livelihood support, enabling them to achieve economic independence and contribute meaningfully to their communities." data-work-image="assets/work-feature-02.webp"><img src="assets/work-logo-02.webp" alt="" loading="lazy" decoding="async"><span>Youth Empowerment<br>&amp; Livelihoods</span></button>
+          <button class="work-pillar" type="button" aria-pressed="false" aria-label="Education and Career Pathways" data-work-index="03" data-work-title="Education &amp; Career Pathways" data-work-description="Expanding access to quality education, career guidance and future-ready skills, enabling young people to make informed choices and successfully transition into meaningful employment." data-work-image="assets/work-feature-03.webp"><img src="assets/work-logo-03.webp" alt="" loading="lazy" decoding="async"><span>Education &amp;<br>Career Pathways</span></button>
+          <button class="work-pillar" type="button" aria-pressed="false" aria-label="Inclusion and Equal Opportunities" data-work-index="04" data-work-title="Inclusion &amp; Equal Opportunities" data-work-description="Advancing equitable access to resources, opportunities and social support, particularly for individuals and communities facing barriers, enabling everyone to participate, progress and thrive." data-work-image="assets/work-feature-04.webp"><img src="assets/work-logo-04.webp" alt="" loading="lazy" decoding="async"><span>Inclusion &amp;<br>Equal Opportunities</span></button>
+        </div>
+        <article class="work-narrative" data-work-feature>
+          <div class="work-narrative__copy">
+            <p class="section-label" data-work-feature-index>01 · Focus Area</p>
+            <h3 data-work-feature-title>Sustainable Environment &amp; Resilient Communities</h3>
+            <p data-work-feature-description>Promoting sustainable environmental practices through responsible waste management, circular economy initiatives and climate resilience, while strengthening communities to build a healthier and more sustainable future.</p>
+          </div>
+          <div class="work-narrative__media"><img src="assets/work-feature-01.webp" alt="" data-work-feature-image loading="lazy" decoding="async"></div>
+        </article>
+      </section>
+
+      <section class="impact-gallery" aria-label="India SDG Trust in action">
+        <div class="impact-gallery__track">
+          <div class="impact-gallery__set">
+            <div class="impact-gallery__cycle">
+              <img src="assets/gallery-impact-01.webp" alt="Students learning together" loading="lazy" decoding="async">
+              <img src="assets/gallery-impact-02.webp" alt="Community discussion in progress" loading="lazy" decoding="async">
+              <img src="assets/gallery-impact-03.webp" alt="Workers processing materials" loading="lazy" decoding="async">
+              <img src="assets/gallery-impact-04.webp" alt="Recycling workers at their workplace" loading="lazy" decoding="async">
+            </div>
+            <div class="impact-gallery__cycle" aria-hidden="true"><img src="assets/gallery-impact-01.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-02.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-03.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-04.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="impact-gallery__cycle" aria-hidden="true"><img src="assets/gallery-impact-01.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-02.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-03.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-04.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="impact-gallery__cycle" aria-hidden="true"><img src="assets/gallery-impact-01.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-02.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-03.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-04.webp" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="impact-gallery__set" aria-hidden="true">
+            <div class="impact-gallery__cycle"><img src="assets/gallery-impact-01.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-02.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-03.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-04.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="impact-gallery__cycle"><img src="assets/gallery-impact-01.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-02.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-03.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-04.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="impact-gallery__cycle"><img src="assets/gallery-impact-01.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-02.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-03.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-04.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="impact-gallery__cycle"><img src="assets/gallery-impact-01.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-02.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-03.webp" alt="" loading="lazy" decoding="async"><img src="assets/gallery-impact-04.webp" alt="" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="main-projects" id="projects" aria-labelledby="projects-title">
+        <header class="main-projects__intro">
+          <p class="section-label">Our Initiatives</p>
+          <span class="sdg-accent-rule" aria-hidden="true"></span>
+          <h2 id="projects-title">Main Projects</h2>
+        </header>
+        <div class="main-projects__grid">
+          <article class="main-project-card">
+            <div class="main-project-card__media"><img src="assets/project-swachh-halar-truck.webp" alt="Project Swachh Halar waste collection vehicle" loading="lazy" decoding="async"></div>
+            <h3>Project Swachh Halar</h3>
+            <a class="main-project-card__link" href="projects.html#swachh-halar">Read more <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="main-project-card">
+            <div class="main-project-card__media"><img src="assets/project-eco-drr.webp" alt="Women planting a young tree for Eco-DRR" loading="lazy" decoding="async"></div>
+            <h3>Eco-DRR</h3>
+            <a class="main-project-card__link" href="projects.html#eco-drr">Read more <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="main-project-card">
+            <div class="main-project-card__media"><img src="assets/project-passport-to-earning.webp" alt="Students holding Passport to Earning certificates" loading="lazy" decoding="async"></div>
+            <h3>Passport to Earning (P2E)</h3>
+            <a class="main-project-card__link" href="projects.html#passport-to-earning">Read more <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <a class="main-projects__all" href="projects.html">View All Projects <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="revamp-differentiators" id="why-us" aria-labelledby="differentiators-title">
+        <h2 id="differentiators-title">What sets us apart</h2>
+        <div class="differentiator-flow" aria-label="What sets CTSI apart">
+          <div class="differentiator-flow__line" aria-hidden="true"></div>
+          <article class="differentiator-item differentiator-item--bottom">
+            <div class="differentiator-copy"><p>Strategic Corporate<br>&amp; Institutional<br>Partnerships</p></div>
+            <div class="differentiator-node" aria-hidden="true"><img src="assets/differentiator-logo-01.webp" alt="" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="differentiator-item differentiator-item--top">
+            <div class="differentiator-copy"><p>SDG-Aligned<br>Development<br>Initiatives</p></div>
+            <div class="differentiator-node" aria-hidden="true"><img src="assets/differentiator-logo-02.webp" alt="" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="differentiator-item differentiator-item--bottom">
+            <div class="differentiator-copy"><p>Grassroots &amp;<br>Community-Centric<br>Approach</p></div>
+            <div class="differentiator-node" aria-hidden="true"><img src="assets/differentiator-logo-03.webp" alt="" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="differentiator-item differentiator-item--top">
+            <div class="differentiator-copy"><p>Cross-Sector<br>Collaboration<br>&amp; Expertise</p></div>
+            <div class="differentiator-node" aria-hidden="true"><img src="assets/differentiator-logo-04.webp" alt="" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="differentiator-item differentiator-item--bottom">
+            <div class="differentiator-copy"><p>Measurable &amp;<br>Sustainable<br>Impact</p></div>
+            <div class="differentiator-node" aria-hidden="true"><img src="assets/differentiator-logo-05.webp" alt="" loading="lazy" decoding="async"></div>
+          </article>
+          <article class="differentiator-item differentiator-item--top">
+            <div class="differentiator-copy"><p>Scalable Solutions<br>for Long-Term<br>Change</p></div>
+            <div class="differentiator-node" aria-hidden="true"><img src="assets/differentiator-logo-06.webp" alt="" loading="lazy" decoding="async"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="india-panorama" aria-label="A connected India in motion">
+        <div class="india-panorama__track" aria-hidden="true">
+          <div class="india-panorama__set">
+            <img src="assets/india-sdg-panorama.webp" alt="" loading="lazy" decoding="async">
+            <img src="assets/india-sdg-panorama.webp" alt="" loading="lazy" decoding="async">
+            <img src="assets/india-sdg-panorama.webp" alt="" loading="lazy" decoding="async">
+            <img src="assets/india-sdg-panorama.webp" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="india-panorama__set" aria-hidden="true">
+            <img src="assets/india-sdg-panorama.webp" alt="" loading="lazy" decoding="async">
+            <img src="assets/india-sdg-panorama.webp" alt="" loading="lazy" decoding="async">
+            <img src="assets/india-sdg-panorama.webp" alt="" loading="lazy" decoding="async">
+            <img src="assets/india-sdg-panorama.webp" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </section>
+
+      <section class="revamp-partners" id="partners" aria-labelledby="partners-title">
+        <header class="revamp-partners__intro">
+          <p class="section-label">Our Partners</p>
+          <span class="sdg-accent-rule" aria-hidden="true"></span>
+          <h2 id="partners-title">Your Trusted<br>Organizations</h2>
+          <p>We work alongside organisations that share our commitment to inclusive, lasting impact.</p>
+        </header>
+        <div class="partner-logo-grid" aria-label="Partner organisations">
+          <article class="partner-logo-card"><img src="assets/partner-nayara-supplied.webp" alt="Nayara Energy" loading="lazy" decoding="async"></article>
+          <article class="partner-logo-card"><img src="assets/partner-unicef-supplied.webp" alt="UNICEF" loading="lazy" decoding="async"></article>
+          <article class="partner-logo-card"><img src="assets/partner-indusind-supplied.webp" alt="IndusInd Bank" loading="lazy" decoding="async"></article>
+          <article class="partner-logo-card"><img src="assets/partner-sap-supplied.webp" alt="SAP" loading="lazy" decoding="async"></article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="revamp-footer">
+      <div class="revamp-footer__inner">
+        <section class="footer-intro" aria-labelledby="footer-title">
+          <a class="footer-brand" href="#home" aria-label="India SDG Trust home"><img src="assets/india-sdg-trust-logo-revamp.webp" alt="India SDG Trust" loading="lazy" decoding="async"></a>
+          <h2 id="footer-title">Building lasting<br>impact together.</h2>
+          <p>Working alongside communities and partners for a more sustainable, inclusive India.</p>
+          <a class="footer-cta" href="#partners">Partner with us <span aria-hidden="true">→</span></a>
+        </section>
+
+        <nav class="footer-column" aria-label="Footer navigation">
+          <h3>Quick links</h3>
+          <a href="#about">About us <span aria-hidden="true">→</span></a>
+          <a href="#work">Our work <span aria-hidden="true">→</span></a>
+          <a href="#projects">Main projects <span aria-hidden="true">→</span></a>
+          <a href="#partners">Partnerships <span aria-hidden="true">→</span></a>
+        </nav>
+
+        <section class="footer-column footer-contact" aria-labelledby="footer-contact-title">
+          <h3 id="footer-contact-title">Let’s connect</h3>
+          <p>For partnerships, programmes and collaborations that create measurable change.</p>
+          <a href="#partners">Explore partnerships <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section class="footer-column footer-focus" aria-labelledby="footer-focus-title">
+          <h3 id="footer-focus-title">Our focus</h3>
+          <p>Community-led action</p>
+          <p>Climate resilience</p>
+          <p>Youth opportunity</p>
+          <p>Inclusive growth</p>
+        </section>
+      </div>
+      <div class="revamp-footer__bottom">
+        <p>© 2026 India SDG Trust. All rights reserved.</p>
+        <a href="https://shauryaai.vercel.app/" target="_blank" rel="noopener noreferrer">Made by shauryaa.ai <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+    <script src="revamp.js?v=gallery-loop-1"></script>
+  </body>
+</html>

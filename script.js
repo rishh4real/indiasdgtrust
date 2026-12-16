@@ -2,6 +2,10 @@ const menuToggle = document.querySelector("[data-menu-toggle]");
 const navOverlay = document.querySelector("[data-immersive-nav]");
 const nav = document.querySelector("[data-nav]");
 const hero = document.querySelector(".hero");
+const mobileNavToggle = document.querySelector(".mobile-nav-toggle");
+const mobileNavPanel = document.querySelector(".mobile-nav-panel");
+const mobileNavParents = [...document.querySelectorAll("[data-mobile-nav-section]")];
+const mobileNavSubmenus = [...document.querySelectorAll("[data-mobile-nav-submenu]")];
 
 const focusableSelector = [
   "a[href]",
@@ -74,6 +78,59 @@ document.addEventListener("keydown", (event) => {
 
 navOverlay?.querySelectorAll("a").forEach((link) => {
   link.tabIndex = -1;
+});
+
+function setMobileNavOpen(isOpen) {
+  if (!mobileNavToggle || !mobileNavPanel) return;
+
+  document.body.classList.toggle("mobile-nav-open", isOpen);
+  mobileNavToggle.setAttribute("aria-expanded", String(isOpen));
+  mobileNavToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  mobileNavPanel.setAttribute("aria-hidden", String(!isOpen));
+  mobileNavPanel.classList.toggle("is-open", isOpen);
+  mobileNavPanel.querySelectorAll("a").forEach((link) => {
+    link.tabIndex = isOpen ? 0 : -1;
+  });
+
+  if (!isOpen) setMobileNavSection(null);
+}
+
+function setMobileNavSection(sectionName) {
+  mobileNavParents.forEach((parent) => {
+    const isActive = parent.dataset.mobileNavSection === sectionName;
+    parent.setAttribute("aria-expanded", String(isActive));
+  });
+  mobileNavSubmenus.forEach((submenu) => {
+    const isActive = submenu.dataset.mobileNavSubmenu === sectionName;
+    submenu.hidden = !isActive;
+    submenu.classList.toggle("is-open", isActive);
+  });
+}
+
+mobileNavPanel?.querySelectorAll("a").forEach((link) => {
+  link.tabIndex = -1;
+  link.addEventListener("click", () => setMobileNavOpen(false));
+});
+
+mobileNavToggle?.addEventListener("click", () => {
+  const isOpen = mobileNavToggle.getAttribute("aria-expanded") === "true";
+  setMobileNavOpen(!isOpen);
+});
+
+mobileNavParents.forEach((parent) => {
+  parent.addEventListener("click", () => {
+    const sectionName = parent.dataset.mobileNavSection;
+    const isAlreadyOpen = parent.getAttribute("aria-expanded") === "true";
+    setMobileNavSection(isAlreadyOpen ? null : sectionName);
+  });
+});
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".top-navbar")) setMobileNavOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMobileNavOpen(false);
 });
 
 // Shared, shifting navigation panel inspired by the supplied component.
